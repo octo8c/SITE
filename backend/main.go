@@ -1,13 +1,13 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"net/http"
-	"context"
+	"os"
+
 	"github.com/openai/openai-go/v4"
 	"github.com/openai/openai-go/v4/option"
-	"github.com/openai/openai-go/v4/responses"
-	"godotenv"
 )
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
@@ -16,10 +16,10 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-	ctx :=context.Backgound()
+	ctx := context.Backgound()
 	client := openai.NewClient(
-		option.WithBaseURL("https://openrouter.ai/api/v1/")
-		option.WithAPIKey(os.Getenv("OPENROUTER_API_KEY"))
+		option.WithBaseURL("https://openrouter.ai/api/v1/"),
+		option.WithAPIKey(os.Getenv("OPENROUTER_API_KEY")),
 	)
 
 	// Register the handler for the root URL

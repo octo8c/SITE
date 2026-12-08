@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio — CV, projets explorables sous forme de réseau de neurones et assistant IA.">
+  <meta name="theme-color" content="#f7f1e8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f7f1e8'/%3E%3Cg stroke='%23c65d3b' stroke-width='1.8' fill='none' opacity='.55'%3E%3Cpath d='M8 9 16 16 8 23M16 16h8'/%3E%3C/g%3E%3Ccircle cx='8' cy='9' r='3' fill='%23c65d3b'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%23c65d3b'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23de963a'/%3E%3Ccircle cx='24' cy='16' r='3.6' fill='%23fffaf3' stroke='%234a7c68' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#cv">Aller au contenu</a>
+  <canvas id="bg-shader" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============================================================ NAV -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Retour en haut">
+      <span class="brand-mark" aria-hidden="true" data-p="initials"></span>
+      <span class="brand-name" data-p="name"></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      <a href="#cv">Parcours</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-ai" type="button" data-open-chat>
+      <span class="sun" aria-hidden="true"></span>
+      <span class="nav-ai-label">Discuter</span>
+      <kbd><span class="kbd-mod">Ctrl</span> K</kbd>
+    </button>
+  </header>
+
+  <!-- the page content shifts back when the chat opens -->
+  <div class="page" id="page">
+    <main>
+      <!-- ======================================================== HERO -->
+      <section class="hero" id="top">
+        <canvas class="hero-orb" id="hero-orb" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <p class="eyebrow" data-reveal><span class="live-dot" aria-hidden="true"></span><span data-p="availability"></span></p>
+          <p class="hello" data-reveal style="--d:60ms">Bonjour, je m'appelle</p>
+          <h1 class="hero-title">
+            <span class="line" id="hero-first">&nbsp;</span>
+            <span class="line accent" id="hero-last">&nbsp;</span>
+          </h1>
+          <p class="hero-role" data-reveal style="--d:500ms">et je suis <span class="role" id="role"></span></p>
+          <p class="hero-tagline" data-p="tagline" data-reveal style="--d:600ms"></p>
+
+          <form class="ask" id="ask-form" autocomplete="off" data-reveal style="--d:720ms">
+            <label class="ask-label" for="ask-input">
+              <span class="sun" aria-hidden="true"></span>
+              Une question ? Mon assistant vous répond.
+            </label>
+            <div class="ask-shell">
+              <input id="ask-input" name="q" type="text" placeholder="Posez votre question…" enterkeyhint="send">
+              <kbd class="ask-kbd" aria-hidden="true">/</kbd>
+              <button type="submit" class="ask-send" aria-label="Envoyer">
+                <span>Demander</span>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </form>
+          <div class="ask-chips" id="ask-chips" data-reveal style="--d:820ms"></div>
+        </div>
+
+        <a class="scroll-cue" href="#cv" aria-label="Défiler vers le CV">
+          <span>Découvrir</span>
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </section>
+
+      <!-- ========================================================== CV -->
+      <section class="section cv" id="cv" aria-labelledby="cv-title">
+        <div class="cv-grid">
+          <div class="cv-text">
+            <p class="kicker" data-reveal><span>01</span> Mon parcours</p>
+            <h2 id="cv-title" data-reveal style="--d:80ms">Tout mon chemin,<br><em>en une page.</em></h2>
+            <p class="lead" id="cv-summary" data-reveal style="--d:160ms"></p>
+
+            <div class="cv-stats" id="cv-stats" data-reveal style="--d:220ms"></div>
+            <dl class="cv-facts" id="cv-facts" data-reveal style="--d:280ms"></dl>
+
+            <div class="cv-actions" data-reveal style="--d:340ms">
+              <a class="btn primary" id="cv-download" href="#" download>
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                Télécharger le CV
+              </a>
+              <button class="btn ghost" id="cv-open" type="button">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                Lire en grand
+              </button>
+            </div>
+            <p class="cv-status" id="cv-status" aria-live="polite"><i class="dot"></i>Recherche du CV…</p>
+          </div>
+
+          <div class="cv-stage" data-reveal style="--d:120ms">
+            <div class="cv-card" id="cv-card">
+              <div class="cv-paper" id="cv-paper" role="button" tabindex="-1" aria-label="Ouvrir le CV en plein écran">
+                <div class="cv-skeleton" aria-hidden="true">
+                  <div class="sk-head"><i class="sk-avatar"></i><div><b></b><b class="s"></b></div></div>
+                  <b></b><b class="m"></b><b class="s"></b><hr><b class="m"></b><b></b><b class="s"></b><hr><b></b><b class="m"></b><b></b><b class="s"></b>
+                </div>
+                <span class="cv-glare" aria-hidden="true"></span>
+                <span class="cv-hint" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                  Cliquer pour agrandir
+                </span>
+              </div>
+
+              <div class="cv-drop" id="cv-drop" hidden>
+                <div class="cv-drop-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="30" height="30"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+                </div>
+                <strong>La place de votre CV</strong>
+                <p>Déposez le fichier dans<br><code>frontend/assets/cv/CV.pdf</code></p>
+                <label class="btn ghost small">
+                  <input type="file" id="cv-file" accept="application/pdf" hidden>
+                  Prévisualiser un PDF
+                </label>
+                <small>ou glissez-le directement ici</small>
+              </div>
+            </div>
+            <span class="tape tape-1" aria-hidden="true"></span>
+            <span class="tape tape-2" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== PROJETS -->
+      <section class="section projects" id="projets" aria-labelledby="projects-title">
+        <header class="section-head">
+          <p class="kicker" data-reveal><span>02</span> Mes projets</p>
+          <h2 id="projects-title" data-reveal style="--d:80ms">Tout est lié,<br><em>comme des neurones.</em></h2>
+          <p class="lead" data-reveal style="--d:160ms">
+            À gauche, les domaines qui me passionnent ; au milieu, les outils que j'utilise ; à droite, ce que j'en ai fait.
+            Survolez un projet pour voir d'où il vient, cliquez sur une technologie pour filtrer,
+            et faites glisser pour faire tourner le tout.
+          </p>
+        </header>
+
+        <div class="network-wrap" id="network-wrap" data-reveal style="--d:120ms">
+          <canvas id="network" aria-label="Réseau interactif des projets. La liste accessible des projets se trouve en dessous."></canvas>
+          <div class="net-tooltip" id="net-tooltip" role="tooltip"></div>
+
+          <div class="net-controls" role="toolbar" aria-label="Contrôles du réseau">
+            <div class="seg">
+              <button type="button" data-net-mode="layers" aria-pressed="true">
+                <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                En couches
+              </button>
+              <button type="button" data-net-mode="organic" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                Organique
+              </button>
+            </div>
+            <button type="button" class="fire" id="net-fire" title="Envoyer une vague à travers tout le réseau" aria-label="Faire circuler une vague dans le réseau">
+              <svg viewBox="0 0 24 24" width="15" height="15"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg>
+              <span class="fire-label">Faire circuler</span>
+            </button>
+          </div>
+
+          <div class="net-legend" id="net-legend"></div>
+          <p class="net-fallback">Le réseau interactif n'a pas pu démarrer sur ce navigateur. Les projets sont listés ci-dessous.</p>
+        </div>
+
+        <div class="projects-bar">
+          <div class="filters" id="project-filters" role="toolbar" aria-label="Filtrer les projets"></div>
+          <span class="count" id="project-count" aria-live="polite"></span>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+      </section>
+
+      <!-- ===================================================== CONTACT -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-card spot" data-reveal>
+          <div class="contact-sun" aria-hidden="true"></div>
+          <p class="kicker"><span>03</span> Contact</p>
+          <h2 id="contact-title">On en parle<br><em>autour d'un café ?</em></h2>
+          <p class="lead">Un projet, un poste, une idée, ou simplement l'envie d'échanger : écrivez-moi, je réponds toujours. Et si vous êtes pressé, mon assistant est là.</p>
+          <div class="contact-actions">
+            <a class="btn primary big" data-p="mailto" href="#">
+              <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span data-p="email"></span>
+            </a>
+            <button class="btn ghost big" id="copy-email" type="button" aria-label="Copier l'adresse e-mail">
+              <svg viewBox="0 0 24 24" width="18" height="18"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Copier
+            </button>
+            <button class="btn soft big" type="button" data-open-chat><span class="sun" aria-hidden="true"></span>Discuter avec l'assistant</button>
+          </div>
+          <div class="socials">
+            <a data-p="github" href="#" target="_blank" rel="noopener" class="social">
+              <svg viewBox="0 0 24 24" width="18" height="18" class="fill"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+            <a data-p="linkedin" href="#" target="_blank" rel="noopener" class="social">
+              <svg viewBox="0 0 24 24" width="18" height="18" class="fill"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.46h-4v-5.73c0-1.37-.03-3.13-1.9-3.13-1.91 0-2.2 1.49-2.2 3.03v5.83h-4z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© <span data-p="year"></span> <span data-p="name"></span></span>
+      <span>Fait main, avec soin — et beaucoup de café.</span>
+    </footer>
+  </div>
+
+  <!-- =============================================== BOUTON FLOTTANT IA -->
+  <button class="chat-fab" id="chat-fab" type="button" aria-label="Ouvrir l'assistant">
+    <span class="sun big" aria-hidden="true"></span>
+    <span class="fab-label">Une question ?</span>
+  </button>
+
+  <!-- ============================================== FENÊTRE LLM (droite) -->
+  <div class="chat-backdrop" data-chat-close aria-hidden="true"></div>
+  <aside class="chat" id="chat" role="dialog" aria-modal="true" aria-labelledby="chat-title" aria-hidden="true">
+    <header class="chat-head">
+      <span class="sun big" aria-hidden="true"></span>
+      <div class="chat-id">
+        <strong id="chat-title">Assistant</strong>
+        <span><i class="dot"></i><span id="chat-sub"></span></span>
+      </div>
+      <button class="icon-btn" id="chat-reset" type="button" title="Nouvelle conversation" aria-label="Nouvelle conversation">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" data-chat-close title="Fermer (Échap)" aria-label="Fermer l'assistant">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="chat-body" id="chat-body">
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    </div>
+    <form class="chat-composer" id="chat-form">
+      <label class="sr-only" for="chat-input">Votre message</label>
+      <textarea id="chat-input" rows="1" placeholder="Écrivez votre message…" enterkeyhint="send"></textarea>
+      <button type="submit" class="send-btn" id="chat-send" aria-label="Envoyer" title="Envoyer (Entrée)">
+        <svg class="i-send" viewBox="0 0 24 24" width="18" height="18"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        <svg class="i-stop" viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+      </button>
+    </form>
+    <p class="chat-foot">Réponses générées par une IA, elles peuvent se tromper.<span class="kbd-hint"> <kbd>Maj</kbd>+<kbd>Entrée</kbd> pour aller à la ligne.</span></p>
+  </aside>
+
+  <!-- ===================================================== MODALE PROJET -->
+  <div class="modal" id="project-modal" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <div class="modal-nav">
+        <button class="icon-btn" type="button" data-modal-prev aria-label="Projet précédent"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="icon-btn" type="button" data-modal-next aria-label="Projet suivant"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="icon-btn modal-close" type="button" data-modal-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="modal-scroll">
+        <div class="pm-cover"></div>
+        <div class="pm-body">
+          <div class="pm-meta"></div>
+          <h3 id="pm-title"></h3>
+          <p class="pm-sub"></p>
+          <div class="pm-desc"></div>
+          <div class="pm-hl-wrap"><h4>Ce dont je suis fier</h4><ul class="pm-hl"></ul></div>
+          <h4>Avec quoi <small>— cliquez pour voir les projets liés</small></h4>
+          <div class="pm-stack"></div>
+          <div class="pm-actions"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- ===================================================== VISIONNEUSE CV -->
+  <div class="viewer" id="cv-viewer" role="dialog" aria-modal="true" aria-label="CV en plein écran" hidden>
+    <div class="viewer-backdrop" data-viewer-close></div>
+    <div class="viewer-panel">
+      <div class="viewer-bar">
+        <span><i class="dot"></i>CV.pdf</span>
+        <div>
+          <a class="btn ghost small" id="cv-viewer-download" href="#" download>Télécharger</a>
+          <a class="btn ghost small" id="cv-viewer-tab" href="#" target="_blank" rel="noopener">Nouvel onglet</a>
+          <button class="icon-btn" type="button" data-viewer-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <iframe id="cv-viewer-frame" title="CV" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
